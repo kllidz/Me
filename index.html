@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<title>Khalid Lajam</title>
+<meta name="description" content="Khalid Lajam, senior software engineer and tech lead in Jeddah, Saudi Arabia.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://kllidz.github.io/Me/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Khalid Lajam">
+<meta property="og:description" content="Senior software engineer and tech lead in Jeddah, Saudi Arabia.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kllidz.github.io/Me/">
+<meta property="og:image" content="https://kllidz.github.io/Me/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#0a0a0a;--soft:#666;--dot:#ff4a1c;--pad:clamp(16px,4vw,48px)}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+html{background:#fff;scroll-behavior:smooth}
+body{position:relative;color:var(--ink);font:300 17px/1.7 Alexandria,"Segoe UI",Tahoma,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+[dir=rtl] body{line-height:1.9}
+header,main,footer{max-width:1336px;margin:auto;padding-inline:var(--pad)}
+a{color:inherit;text-underline-offset:.3em;text-decoration-thickness:1px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+h1,h2,h3{font-weight:600;line-height:1.2;text-wrap:balance}
+[dir=ltr] :is(h1,h2,h3){letter-spacing:-.025em}
+[dir=rtl] :is(h1,h2,h3){line-height:1.45}
+ul{list-style:none}
+
+header{display:flex;align-items:center;gap:0 clamp(16px,3vw,36px);padding-block:18px;font-size:15px;font-weight:400}
+header a,header button{text-decoration:none;min-height:44px;display:flex;align-items:center}
+header :is(a,button):hover{text-decoration:underline}
+#hint{margin-inline-end:auto;color:var(--soft);font-weight:300;visibility:hidden}
+.live #hint{visibility:visible}
+
+/* The name is drawn without its dot. Every .a marks a place where the dot belongs. */
+.name{position:relative;width:min(100%,125vh);margin:clamp(12px,3vh,40px) 0 0 auto}
+.name svg{display:block;width:100%;height:auto}
+.name .a{left:80.5%;top:5%;width:10.5%}
+.intro{display:grid;grid-template-columns:1fr 1fr;gap:16px 48px;margin-top:clamp(36px,6vh,72px)}
+h1{font-size:clamp(34px,4.2vw,52px)}
+.intro p{font-size:clamp(17px,1.6vw,20px);max-width:32em}
+
+.a{position:absolute;aspect-ratio:1;border-radius:50%;background:var(--dot)}
+.live .a{background:none}
+#dot{position:absolute;left:0;top:0;width:200px;height:200px;margin:-100px;border-radius:50%;background:var(--dot);z-index:-1;pointer-events:none;will-change:transform;display:none}
+.live #dot{display:block}
+#dot.free{z-index:1;pointer-events:auto;cursor:grab;touch-action:none}
+#dot.held{cursor:grabbing}
+
+/* Work: one picture per job */
+#work{padding-top:clamp(64px,12vh,140px)}
+.job{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:32px clamp(48px,9vw,140px);padding-block:clamp(72px,13vh,150px)}
+.job:nth-child(even) .pic{order:2}
+.pic{position:relative;width:100%;max-width:460px;margin-inline:auto}
+.pic svg{display:block;width:100%;overflow:visible}
+.pic g{transform-box:view-box;transition:transform .7s cubic-bezier(.3,1.5,.5,1)}
+h3{font-size:clamp(28px,3.1vw,42px)}
+.job h3+p{font-size:clamp(18px,1.7vw,22px);color:var(--soft);margin:10px 0 28px}
+.job li{max-width:34em}
+.job li+li{margin-top:12px}
+.with{margin-top:24px;color:var(--soft);font-size:15px;max-width:36em}
+/* until the dot arrives, each picture is slightly off */
+.live .job:not(.on){
+ & .l{transform:translateX(-14px)}& .r{transform:translateX(14px)}
+ & .car{transform:rotate(7deg)}& .lid{transform:translateY(-16px) rotate(-3deg)}
+ & .cap{transform:rotate(-6deg)}
+}
+.car{transform-origin:110px 290px}.lid{transform-origin:200px 160px}.cap{transform-origin:200px 200px}
+
+/* Tools: the dot is the full stop after whichever word you point at */
+#tools{padding-top:clamp(120px,22vh,240px)}
+h2{font-size:clamp(28px,3.1vw,42px);margin-bottom:clamp(36px,6vh,64px)}
+dl{display:grid;gap:clamp(32px,5vh,52px)}
+dt{color:var(--soft)}
+dd{display:flex;flex-wrap:wrap;gap:0 .55em;font-size:clamp(30px,6.1vw,82px);font-weight:600;line-height:1.24;letter-spacing:-.045em;justify-content:flex-start}
+dd span{position:relative;direction:ltr}
+.a.stop{width:.17em;left:calc(100% + .05em);bottom:.29em;top:auto}
+[dir=rtl] dd{letter-spacing:-.03em}
+
+footer{padding-top:clamp(160px,30vh,320px);padding-bottom:32px}
+.mail{display:inline-block;margin:8px 0 20px;font-size:min(8.4vw,112px);font-weight:600;letter-spacing:-.045em;line-height:1.3;text-decoration:none;white-space:nowrap}
+.mail i{position:relative;color:transparent;font-style:normal;padding-inline:.03em}
+.mail .a{width:.2em;left:50%;bottom:.23em;margin-left:-.1em}
+.mail:hover{text-decoration:underline;text-decoration-thickness:.035em;text-underline-offset:.16em}
+.end{display:flex;flex-wrap:wrap;align-items:center;gap:4px 32px;font-size:16px;font-weight:400}
+.end :is(a,button){display:flex;align-items:center;gap:10px;min-height:44px;text-decoration:none}
+.end :is(a,button):hover{text-decoration:underline}
+.end svg{width:20px;height:20px;flex:none}
+.end>span{margin-inline-start:auto;color:var(--soft);font-weight:300}
+
+@media(max-width:760px){
+ body{font-size:16px}
+ .intro,.job{grid-template-columns:minmax(0,1fr)}
+ .job:nth-child(even) .pic{order:0}
+ .pic{max-width:min(74vw,340px);margin-inline:0}
+ .job:nth-child(even) .pic{margin-inline:auto 0}
+ .end>span{margin:0;width:100%}
+}
+@media(max-width:480px){header{flex-wrap:wrap;justify-content:flex-end;padding-bottom:0}#hint{order:1;width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="dot" aria-hidden="true"></div>
+<header>
+ <span id="hint" data-ar="جرّب ترمي النقطة">Go on, throw the dot</span>
+ <a href="#work" data-ar="الخبرات">Work</a><a href="#tools" data-ar="الأدوات">Tools</a><a href="#contact" data-ar="تواصل">Contact</a>
+ <button id="lang" lang="ar">العربية</button>
+</header>
+<main>
+ <div class="name" role="img" aria-label="خالد, Khalid in Arabic"><svg viewBox="34 -866 1932 866" aria-hidden="true"><path id="word" d="M1067 0V-866H1221V-178H1775V-267Q1775 -303 1754 -330Q1733 -358 1693 -374Q1653 -390 1596 -390Q1554 -390 1512 -380Q1470 -371 1439 -357L1373 -504Q1423 -536 1481 -552Q1538 -568 1597 -568Q1664 -568 1724 -548Q1783 -527 1830 -489Q1876 -450 1902 -394Q1928 -338 1928 -267V-178H1966L1934 0ZM34 0V-178H381Q378 -184 376 -189Q341 -272 273 -327Q206 -382 109 -406L142 -572Q272 -543 367 -463Q461 -383 514 -265Q532 -223 544 -178H785V-866H939V0Z"/></svg><b class="a"></b></div>
+ <div class="intro">
+  <h1 data-ar="خالد لعجم">Khalid Lajam</h1>
+  <p data-ar="مهندس برمجيات أول وقائد تقني في جدة، المملكة العربية السعودية. أبني تطبيقات ويب قابلة للتوسع، وأتولاها من المتطلبات والتصميم المعماري حتى الإطلاق.">Senior software engineer and tech lead in Jeddah, Saudi Arabia. I build scalable web applications and own them end to end, from requirements and architecture to production.</p>
+ </div>
+
+ <section id="work" aria-label="Work">
+  <article class="job">
+   <div class="pic"><svg viewBox="0 0 400 400" aria-hidden="true">
+    <mask id="m1"><rect x="-20" width="440" height="400" fill="#fff"/><circle cx="200" cy="74" r="54"/><path stroke="#000" stroke-width="7" d="M200 220 0 220M200 220 27 120M200 220 100 47M200 220 400 220M200 220 373 120M200 220 300 47M0 300H400"/></mask>
+    <g class="l"><path mask="url(#m1)" d="M16 380V220A184 184 0 0 1 200 36V112A108 108 0 0 0 92 220V380Z"/></g>
+    <g class="r"><path mask="url(#m1)" d="M384 380V220A184 184 0 0 0 200 36V112A108 108 0 0 1 308 220V380Z"/></g>
+   </svg><b class="a" style="left:39.5%;top:8%;width:21%"></b></div>
+   <div><h3 data-ar="مهندس برمجيات أول، قائد تقني">Senior Software Engineer, Tech Lead</h3>
+    <p data-ar="Concord، من يوليو 2026 حتى الآن">Concord, Jul 2026 to now</p>
+    <ul><li data-ar="أقود التوجه التقني وتصميم الحلول والقرارات المعمارية، بما يتوافق مع متطلبات العمل.">Lead technical direction, solution design and architecture, keeping what gets built aligned with what the business needs.</li>
+    <li data-ar="قدت التصميم التقني لعدة أنظمة إنتاجية وتسليمها، من تحليل المتطلبات حتى الإطلاق.">Led the technical design and delivery of multiple production systems, from requirements analysis to rollout.</li></ul></div>
+  </article>
+
+  <article class="job">
+   <div class="pic"><svg viewBox="0 0 400 400" aria-hidden="true">
+    <g class="l"><path fill-rule="evenodd" d="M52 16H348a16 16 0 0 1 16 16V168a16 16 0 0 1-16 16H52a16 16 0 0 1-16-16V32a16 16 0 0 1 16-16ZM58 62V162H342V62Z"/><path d="M80 86H216V104H80ZM80 120H176V138H80Z"/></g>
+    <g class="r"><path fill-rule="evenodd" d="M52 202H348a16 16 0 0 1 16 16V264a16 16 0 0 1-16 16H52a16 16 0 0 1-16-16V218a16 16 0 0 1 16-16ZM64 233V249H212V233ZM312 229V253H336V229Z"/></g>
+    <g class="l"><path d="M36 318C36 290 364 290 364 318V372C364 400 36 400 36 372Z"/><path d="M36 326C36 354 364 354 364 326" fill="none" stroke="#fff" stroke-width="8"/></g>
+   </svg><b class="a" style="left:65%;top:20%;width:16%"></b></div>
+   <div><h3 data-ar="مهندس برمجيات">Software Engineer</h3>
+    <p data-ar="Concord، يونيو 2025 إلى يونيو 2026">Concord, Jun 2025 to Jun 2026</p>
+    <ul><li data-ar="طوّرت تطبيقات وصنتها على مستوى الواجهات الأمامية والخلفية وقواعد البيانات.">Built and maintained applications across frontend, backend and database.</li>
+    <li data-ar="عملت مع فرق الأعمال والعمليات على المتطلبات والنشر ودعم الأنظمة في بيئة الإنتاج.">Worked with business and operations teams on requirements, deployments and production support.</li></ul></div>
+  </article>
+
+  <article class="job">
+   <div class="pic"><svg viewBox="0 60 400 300" aria-hidden="true">
+    <mask id="m2"><rect width="400" height="400" fill="#fff"/><circle cx="110" cy="290" r="56"/><circle cx="296" cy="290" r="56"/><path d="M128 190Q158 136 206 134V190ZM222 134H262Q292 136 314 190H222Z"/></mask>
+    <g class="car"><path mask="url(#m2)" d="M10 276V236Q12 206 44 200L94 190Q138 106 208 104H264Q316 106 346 190Q388 196 390 232V276Q390 290 376 290H24Q10 290 10 276Z"/><path fill-rule="evenodd" d="M110 246a44 44 0 1 0 .1 0ZM110 275a15 15 0 1 1-.1 0Z"/></g>
+   </svg><b class="a" style="left:63%;top:62%;width:22%"></b></div>
+   <div><h3 data-ar="مهندس واجهات أمامية">Front-End Engineer</h3>
+    <p data-ar="WarshaPlus، أغسطس 2023 إلى أغسطس 2025">WarshaPlus, Aug 2023 to Aug 2025</p>
+    <ul><li data-ar="طوّرت تطبيقات Angular قابلة للتوسع لأربعة منتجات أساسية: Parts وDirect وTaqdeer وWPInsurance.">Developed scalable Angular applications across four core products: Parts, Direct, Taqdeer and WPInsurance.</li>
+    <li data-ar="حسّنت الأداء وسرعة الاستجابة بتحسين الشيفرة وإدارة الحالة.">Improved performance and responsiveness through code optimization and state management.</li>
+    <li data-ar="ساهمت في توحيد تطوير المنتجات ضمن مستودع واحد باستخدام Nx.">Helped move multi-product development into one Nx monorepo.</li>
+    <li data-ar="ربطت التطبيقات بـ Firebase وواجهات REST لدعم المزايا الفورية.">Connected the apps to Firebase and REST APIs for real-time features.</li></ul>
+    <p class="with"><bdi>Angular, TypeScript, NgRx, RxJS, Nx, Firebase, SCSS, Angular Material</bdi></p></div>
+  </article>
+
+  <article class="job">
+   <div class="pic"><svg viewBox="0 0 400 400" aria-hidden="true">
+    <path d="M44 212H186V392H60a16 16 0 0 1-16-16ZM214 212H356V376a16 16 0 0 1-16 16H214Z"/>
+    <g class="lid"><path d="M36 130H186V196H20V146a16 16 0 0 1 16-16ZM214 130H364a16 16 0 0 1 16 16V196H214Z"/><path fill="none" stroke="#000" stroke-width="26" d="M158 100C120 116 62 112 62 66C62 14 140 22 164 62M242 100C280 116 338 112 338 66C338 14 260 22 236 62"/></g>
+   </svg><b class="a" style="left:41%;top:11.5%;width:18%"></b></div>
+   <div><h3 data-ar="مهندس برمجيات، دوام جزئي">Software Engineer, part-time</h3>
+    <p data-ar="Hash&amp;Bash، يونيو 2024 إلى يناير 2025">Hash&amp;Bash, Jun 2024 to Jan 2025</p>
+    <ul><li data-ar="طوّرت مزايا تطبيق جوال لمنصة طلب الهدايا وتوصيلها.">Developed mobile app features for a gift-ordering and delivery platform.</li>
+    <li data-ar="نفّذت معالجة الطلبات وجدولة التوصيل.">Implemented order processing and delivery scheduling.</li>
+    <li data-ar="جمعت المتطلبات مع أصحاب المصلحة.">Gathered requirements with stakeholders.</li></ul>
+    <p class="with"><bdi>Ionic, Angular, TypeScript, SCSS</bdi></p></div>
+  </article>
+
+  <article class="job">
+   <div class="pic"><svg viewBox="0 30 400 330" aria-hidden="true">
+    <g class="cap"><path d="M200 50 388 136 200 222 12 136Z"/><path d="M84 188 200 241 316 188V278Q200 346 84 278Z"/><path d="M200 136 356 150V282" fill="none" stroke="#fff" stroke-width="6"/><path d="M356 146V284" stroke="#000" stroke-width="9"/></g>
+   </svg><b class="a" style="left:81.5%;top:76%;width:15%"></b></div>
+   <div><h3 data-ar="بكالوريوس علوم الحاسب">B.Sc. in Computer Science</h3>
+    <p data-ar="الجامعة الإسلامية بالمدينة المنورة">Islamic University of Madinah</p>
+    <ul><li data-ar="برنامج معتمد من ABET. المعدل 4.06 من 5.">ABET-accredited program. GPA 4.06 out of 5.</li></ul></div>
+  </article>
+ </section>
+
+ <section id="tools">
+  <h2 data-ar="الأدوات">Tools</h2>
+  <dl>
+   <div><dt data-ar="الواجهات الأمامية">Frontend</dt><dd><span>Angular</span><span>React</span><span>Tailwind CSS</span><span>NgRx</span><span>RxJS</span></dd></div>
+   <div><dt data-ar="الواجهات الخلفية">Backend</dt><dd><span>Node.js</span><span>NestJS</span><span>Express</span><span>REST APIs</span></dd></div>
+   <div><dt data-ar="قواعد البيانات">Databases</dt><dd><span>PostgreSQL</span><span>MySQL</span><span>MongoDB</span></dd></div>
+   <div><dt data-ar="الهندسة">Engineering</dt><dd><span>System design</span><span>Nx</span><span>Git</span></dd></div>
+  </dl>
+ </section>
+</main>
+<footer id="contact">
+ <h2 style="margin:0" data-ar="عندك مشروع؟ راسلني">Have something to build?</h2>
+ <a class="mail" dir="ltr" href="mailto:klliid205@gmail.com">klliid205@gmail<i>.<b class="a"></b></i>com</a>
+ <div class="end">
+  <button id="copy"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 4H5a2 2 0 0 0-2 2v8"/></svg><span data-ar="نسخ البريد">Copy email</span></button>
+  <a href="https://www.linkedin.com/in/khalid-lajam"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 8v9M9 17V8M9 12c0-5 7-5 7 0v5"/><path d="M4 3.4v1.2" stroke-width="2.6"/></svg>LinkedIn</a>
+  <a href="https://github.com/kllidz"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="5.5" cy="4" r="2"/><circle cx="5.5" cy="16" r="2"/><circle cx="14.5" cy="7" r="2"/><path d="M5.5 6v8M14.5 9c0 3-9 2-9 5"/></svg>GitHub</a>
+  <span data-ar="جدة، المملكة العربية السعودية">Jeddah, Saudi Arabia</span>
+ </div>
+</footer>
+<script>
+{
+ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],root=document.documentElement;
+
+ // ---------- language ----------
+ const texts=$$('[data-ar]'),lang=$('#lang');
+ texts.forEach(e=>e.dataset.en=e.textContent);
+ const say=ar=>{
+  root.lang=ar?'ar':'en';root.dir=ar?'rtl':'ltr';
+  texts.forEach(e=>e.textContent=ar?e.dataset.ar:e.dataset.en);
+  lang.textContent=ar?'English':'العربية';lang.lang=ar?'en':'ar';
+  try{localStorage.lang=ar?'ar':'en'}catch{}
+ };
+ lang.onclick=()=>{say(root.dir==='ltr');if(live)refresh()};
+
+ // ---------- copy ----------
+ $('#copy').onclick=async()=>{
+  const s=$('#copy span'),ar=root.dir==='rtl';
+  try{await navigator.clipboard.writeText('klliid205@gmail.com');s.textContent=ar?'تم النسخ':'Copied'}
+  catch{s.textContent='klliid205@gmail.com'}
+  setTimeout(()=>s.textContent=root.dir==='rtl'?s.dataset.ar:s.dataset.en,1800);
+ };
+
+ // ---------- the dot ----------
+ // It starts as the dot of خ, completes each picture, ends the list of tools, and lands in ".com".
+ // One spring pulls it to wherever it belongs; near the name it can also be thrown, with real collisions.
+ const words=$$('dd span');
+ words.forEach(w=>w.insertAdjacentHTML('beforeend','<b class="a stop"></b>'));
+ const live=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const dot=$('#dot'),word=$('#word'),name=$('.name'),jobs=$$('.job'),ends=$$('dd span:last-child');
+ const stops=[$('.name .a'),...$$('.pic .a'),...ends.map(w=>w.lastChild),$('.mail .a')];
+ const d={x:0,y:0,s:1,vx:0,vy:0,vs:0};
+ let pts=[],segs=[],box,mode='spring',until=0,point=null,raf=0,prev=0;
+ if(!live)words.forEach(w=>ends.includes(w)||w.lastChild.remove());
+
+ // outline of the letters as short segments, in the drawing's own units
+ const outline=word.getAttribute('d').split(/(?=M)/).map(p=>{
+  const e=word.cloneNode();e.removeAttribute('id');e.setAttribute('d',p);
+  const n=Math.ceil(e.getTotalLength()/14),q=[];
+  for(let i=0;i<n;i++){const c=e.getPointAtLength(i/n*e.getTotalLength());q.push([c.x,c.y])}
+  return q;
+ });
+ const at=e=>{const r=e.getBoundingClientRect();return{x:r.left+r.width/2+scrollX,y:r.top+r.height/2+scrollY,s:r.width}};
+ const measure=()=>{
+  pts=stops.map(at);
+  const h=innerHeight,max=root.scrollHeight-h;
+  pts.forEach((p,i)=>{p.in=p.y-h*.66;p.out=i?p.y-h*.16:Math.min(h*.12,90)});
+  // stops closer together than that: switch halfway
+  pts.forEach((p,i)=>{const q=pts[i+1];if(q&&q.in<p.out)q.in=p.out=(q.in+p.out)/2});
+  // and the last ones must all fit before the page runs out
+  for(let i=pts.length-1,m=max-150;i>0;i--,m-=60){pts[i].in=Math.min(pts[i].in,m);pts[i-1].out=Math.min(pts[i-1].out,pts[i].in)}
+  const r=name.getBoundingClientRect(),k=r.width/1932;
+  box={k,x:r.left+scrollX,y:r.top+scrollY,floor:r.bottom+scrollY,w:root.clientWidth};
+  const X=v=>box.x+(v-34)*k,Y=v=>box.y+(v+866)*k;
+  segs=outline.flatMap(q=>q.map((a,i)=>{const b=q[(i+1)%q.length];return[X(a[0]),Y(a[1]),X(b[0]),Y(b[1])]}));
+ };
+ // which stop the scroll position belongs to, and how far on the way to the next
+ const where=()=>{
+  const y=scrollY;let i=0;
+  while(i<pts.length-1&&y>=pts[i+1].in)i++;
+  const a=pts[i],b=pts[i+1];
+  if(!b||y<=a.out)return{i,t:0};
+  return{i,t:Math.min(1,(y-a.out)/Math.max(1,b.in-a.out))};
+ };
+ const goal=()=>{
+  const{i,t}=where(),a=pts[i],b=pts[i+1];
+  if(point&&i>jobs.length&&i<stops.length-1)return point;
+  if(!t)return a;
+  const e=t*t*(3-2*t);
+  return{x:a.x+(b.x-a.x)*e,y:a.y+(b.y-a.y)*t,s:a.s+(b.s-a.s)*e};
+ };
+ const mark=()=>{
+  const{i,t}=where();
+  jobs.forEach((j,n)=>j.classList.toggle('on',i>n+1||(i===n+1)||(i===n&&t>.93)));
+  const home=i===0&&scrollY<=pts[0].out;
+  dot.classList.toggle('free',home);
+  if(!home&&mode!=='spring'){mode='spring';dot.classList.remove('held')}
+ };
+ const inside=()=>{const p=word.ownerSVGElement.createSVGPoint();p.x=(d.x-box.x)/box.k+34;p.y=(d.y-box.y)/box.k-866;return word.isPointInFill(p)};
+ const collide=()=>{
+  const r=d.s/2;let best=r*r,cx,cy;
+  for(const[ax,ay,bx,by]of segs){
+   const ux=bx-ax,uy=by-ay,t=Math.min(1,Math.max(0,((d.x-ax)*ux+(d.y-ay)*uy)/(ux*ux+uy*uy||1)));
+   const qx=ax+ux*t,qy=ay+uy*t,m=(d.x-qx)**2+(d.y-qy)**2;
+   if(m<best){best=m;cx=qx;cy=qy}
+  }
+  if(cx!==undefined){
+   const m=Math.sqrt(best)||1,f=inside()?-1:1,nx=(d.x-cx)/m*f,ny=(d.y-cy)/m*f;
+   d.x=cx+nx*r;d.y=cy+ny*r;bounce(nx,ny);
+  }
+  if(d.x<r){d.x=r;bounce(1,0)}
+  if(d.x>box.w-r){d.x=box.w-r;bounce(-1,0)}
+  if(d.y>box.floor-r){d.y=box.floor-r;bounce(0,-1)}
+ };
+ const bounce=(nx,ny)=>{
+  const v=d.vx*nx+d.vy*ny;if(v>=0)return;
+  const e=v<-60?1.64:1;
+  d.vx=(d.vx-e*v*nx)*.995;d.vy=(d.vy-e*v*ny)*.995;
+ };
+ const step=(dt,g)=>{
+  if(mode==='fall'){d.vy+=2300*box.k*2*dt;d.x+=d.vx*dt;d.y+=d.vy*dt;collide();return}
+  const K=170,C=19;
+  for(const[p,v]of[['x','vx'],['y','vy'],['s','vs']]){d[v]+=((g[p]-d[p])*K-d[v]*C)*dt;d[p]+=d[v]*dt}
+ };
+ const draw=()=>{
+  const v=Math.hypot(d.vx,d.vy),q=mode==='held'?0:Math.min(.22,v/9000),a=Math.atan2(d.vy,d.vx),s=Math.max(.01,d.s/200);
+  dot.style.transform=`translate(${d.x}px,${d.y}px) rotate(${a}rad) scale(${s*(1+q)},${s*(1-q)}) rotate(${-a}rad)`;
+ };
+ const tick=now=>{
+  raf=0;
+  const dt=Math.min(.034,(now-prev)/1000||.016);prev=now;
+  if(mode==='fall'&&now>until){mode='spring'}
+  const g=goal();
+  if(mode!=='held'){
+   if(mode==='spring'&&Math.abs(g.y-d.y)>innerHeight*1.4){d.y=g.y-Math.sign(g.y-d.y)*innerHeight*1.4}
+   for(let i=0;i<8;i++)step(dt/8,g);
+  }
+  draw();
+  const still=mode==='spring'&&Math.abs(g.x-d.x)+Math.abs(g.y-d.y)+Math.abs(g.s-d.s)<.1&&Math.hypot(d.vx,d.vy)<2;
+  if(still){d.x=g.x;d.y=g.y;d.s=g.s;d.vx=d.vy=d.vs=0;draw()}
+  else if(mode!=='held')wake();
+ };
+ const wake=()=>{if(!raf){raf=requestAnimationFrame(tick)}};
+ const kick=()=>{if(!raf)prev=performance.now();wake()};
+ const refresh=()=>{point=null;measure();mark();kick()};
+
+ let stored;try{stored=localStorage.lang}catch{}
+ if(stored==='ar')say(true);
+
+ if(live){
+  root.classList.add('live');measure();
+  const g=goal();Object.assign(d,g);
+  if(scrollY<5){d.y=-g.s;d.x=g.x-g.s*.1;mode='fall';until=performance.now()+1500}
+  mark();draw();kick();
+  addEventListener('scroll',()=>{point=null;mark();kick()},{passive:true});
+  const ro=new ResizeObserver(refresh);ro.observe(document.body);
+  addEventListener('resize',refresh);
+  document.fonts?.ready.then(refresh);
+
+  // throw it
+  let trail=[],off;
+  dot.addEventListener('pointerdown',e=>{
+   e.preventDefault();dot.setPointerCapture(e.pointerId);mode='held';dot.classList.add('held');
+   off=[d.x-e.pageX,d.y-e.pageY];trail=[[e.pageX,e.pageY,performance.now()]];d.vx=d.vy=0;d.s=pts[0].s;d.vs=0;
+  });
+  dot.addEventListener('pointermove',e=>{
+   if(mode!=='held')return;
+   d.x=e.pageX+off[0];d.y=e.pageY+off[1];trail.push([e.pageX,e.pageY,performance.now()]);if(trail.length>6)trail.shift();draw();
+  });
+  const drop=()=>{
+   dot.classList.remove('held');if(mode!=='held')return;
+   const a=trail[0],b=trail[trail.length-1],t=Math.max(.016,(b[2]-a[2])/1000),lim=6000*box.k;
+   const stale=performance.now()-b[2]>90;
+   d.vx=stale?0:Math.max(-lim,Math.min(lim,(b[0]-a[0])/t));d.vy=stale?0:Math.max(-lim,Math.min(lim,(b[1]-a[1])/t));
+   mode='fall';until=performance.now()+3200;kick();
+  };
+  dot.addEventListener('pointerup',drop);dot.addEventListener('pointercancel',drop);
+
+  // tools: finish the word you point at
+  const list=$('dl');
+  words.forEach(w=>w.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){point=at(w.lastChild);kick()}}));
+  list.addEventListener('pointerleave',()=>{point=null;kick()});
+ }
+}
+</script>
+</body>
+</html>
