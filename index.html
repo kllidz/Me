@@ -91,6 +91,7 @@ h3{font-size:clamp(28px,3.1vw,42px)}
 .shots{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,2vw,28px);margin-top:clamp(40px,7vh,80px)}
 .shots li:first-child{grid-column:1/-1}
 .shots img{display:block;width:100%;height:auto;border-radius:clamp(10px,1.4vw,20px)}
+.framed img{box-shadow:0 0 0 1px #d9d9d9}
 
 /* Tools: the dot is the full stop after whichever word you point at */
 #tools{padding-top:clamp(120px,22vh,240px)}
@@ -123,6 +124,7 @@ footer{padding-top:clamp(160px,30vh,320px);padding-bottom:32px}
  .about{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:600px){
+ .framed{grid-template-columns:minmax(0,1fr)}
  .screens{overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;margin-inline:calc(var(--pad)*-1);padding-inline:var(--pad);scroll-padding-inline:var(--pad);scrollbar-width:none}
  .screens li{flex:0 0 62%;scroll-snap-align:start}
  .screens li:nth-child(2){margin-top:0}
@@ -233,6 +235,19 @@ footer{padding-top:clamp(160px,30vh,320px);padding-bottom:32px}
     <li><img src="safar-1.jpg" width="1440" height="900" loading="lazy" alt="A child in a 3D bedroom with a talking door. A card says: Good morning! Wake up! in English and Arabic"></li>
     <li><img src="safar-2.jpg" width="1440" height="900" loading="lazy" alt="The shopping street, with a pharmacy, a pet shop and a red bus"></li>
     <li><img src="safar-3.jpg" width="1440" height="900" loading="lazy" alt="The school yard, with a classmate waiting at the entrance"></li>
+   </ul>
+  </article>
+
+  <article class="proj">
+   <div class="about">
+    <div><h3><span>Projecti<b class="a stop"></b></span></h3>
+     <p class="when" data-ar="من الطلب الأول إلى الإطلاق، قيد التطوير">From first request to release, in progress</p></div>
+    <p data-ar="مكان واحد لإدارة المشروع من أول طلب إلى الإطلاق. يخطط الفريق مهامه على لوحات تشبه Trello، وتمر الطلبات والتغييرات بموافقات واضحة، ويُتابَع كل إصدار من المراجعة حتى الإغلاق. بدأت فكرة المشروع، ونطوّره الآن كفريق.">One place to run a project, from the first request to release. Teams plan their work on Trello-style boards, requests and changes go through clear approvals, and every release is followed from review to closing. I initiated the project, and we are building it now.</p>
+   </div>
+   <ul class="shots framed">
+    <li><img src="projecti-projects.png" width="2160" height="1440" loading="lazy" alt="Projects list. Each project shows its place on the path from request to release"></li>
+    <li><img src="projecti-board.png" width="2160" height="1440" loading="lazy" alt="Project board with tasks in four columns: to do, in progress, in review and done"></li>
+    <li><img src="projecti-release.png" width="2160" height="1440" loading="lazy" alt="Release approval page with what is changing, the checklist and the decision buttons"></li>
    </ul>
   </article>
  </section>
