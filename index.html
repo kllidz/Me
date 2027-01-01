@@ -72,6 +72,26 @@ h3{font-size:clamp(28px,3.1vw,42px)}
 }
 .car{transform-origin:110px 290px}.lid{transform-origin:200px 160px}.cap{transform-origin:200px 200px}
 
+/* Projects: the dot ends each title. To add one, copy an article and its pictures. */
+#projects{padding-top:clamp(120px,22vh,240px)}
+.proj+.proj{margin-top:clamp(120px,20vh,220px)}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:16px 48px}
+.proj h3{font-size:clamp(34px,6.1vw,82px);line-height:1.12}
+.proj h3{letter-spacing:-.045em!important}
+.proj h3 span{position:relative;direction:ltr;unicode-bidi:isolate;display:inline-block}
+.proj .stop{bottom:.2em}
+.proj .when{color:var(--soft);margin-top:10px}
+.about>p,.about div+div p{font-size:clamp(17px,1.6vw,20px);max-width:32em}
+.about a{display:inline-flex;align-items:center;min-height:44px;margin-top:12px;font-weight:400}
+.screens{display:flex;justify-content:space-between;gap:clamp(20px,5vw,80px);margin-top:clamp(40px,7vh,80px)}
+.screens li{flex:0 1 290px}
+.screens li:nth-child(2){margin-top:clamp(0px,6vw,88px)}
+.screens img{display:block;width:100%;height:auto;border:5px solid var(--ink);border-radius:13%/6%;background:var(--ink)}
+
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,2vw,28px);margin-top:clamp(40px,7vh,80px)}
+.shots li:first-child{grid-column:1/-1}
+.shots img{display:block;width:100%;height:auto;border-radius:clamp(10px,1.4vw,20px)}
+
 /* Tools: the dot is the full stop after whichever word you point at */
 #tools{padding-top:clamp(120px,22vh,240px)}
 h2{font-size:clamp(28px,3.1vw,42px);margin-bottom:clamp(36px,6vh,64px)}
@@ -100,8 +120,14 @@ footer{padding-top:clamp(160px,30vh,320px);padding-bottom:32px}
  .pic{max-width:min(74vw,340px);margin-inline:0}
  .job:nth-child(even) .pic{margin-inline:auto 0}
  .end>span{margin:0;width:100%}
+ .about{grid-template-columns:minmax(0,1fr)}
 }
-@media(max-width:480px){header{flex-wrap:wrap;justify-content:flex-end;padding-bottom:0}#hint{order:1;width:100%}}
+@media(max-width:600px){
+ .screens{overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;margin-inline:calc(var(--pad)*-1);padding-inline:var(--pad);scroll-padding-inline:var(--pad);scrollbar-width:none}
+ .screens li{flex:0 0 62%;scroll-snap-align:start}
+ .screens li:nth-child(2){margin-top:0}
+}
+@media(max-width:480px){header{flex-wrap:wrap;justify-content:flex-end;padding-bottom:0;gap:0 14px}#hint{order:1;width:100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -109,7 +135,7 @@ footer{padding-top:clamp(160px,30vh,320px);padding-bottom:32px}
 <div id="dot" aria-hidden="true"></div>
 <header>
  <span id="hint" data-ar="جرّب ترمي النقطة">Go on, throw the dot</span>
- <a href="#work" data-ar="الخبرات">Work</a><a href="#tools" data-ar="الأدوات">Tools</a><a href="#contact" data-ar="تواصل">Contact</a>
+ <a href="#work" data-ar="الخبرات">Work</a><a href="#projects" data-ar="المشاريع">Projects</a><a href="#tools" data-ar="الأدوات">Tools</a><a href="#contact" data-ar="تواصل">Contact</a>
  <button id="lang" lang="ar">العربية</button>
 </header>
 <main>
@@ -181,6 +207,36 @@ footer{padding-top:clamp(160px,30vh,320px);padding-bottom:32px}
   </article>
  </section>
 
+ <section id="projects">
+  <h2 data-ar="المشاريع">Projects</h2>
+  <article class="proj">
+   <div class="about">
+    <div><h3><span>Hash and Bash<b class="a stop"></b></span></h3>
+     <p class="when" data-ar="يونيو 2024 إلى يناير 2025">Jun 2024 to Jan 2025</p></div>
+    <div><p data-ar="منصة تجارة إلكترونية للهدايا، شاركت في تأسيسها. قدت تصميم المنتج، وركّزت على تجربة شراء سلسة وسهلة وواجهة نظيفة وجذابة.">A gifts e-commerce platform that I co-founded. I led the product design, focusing on a smooth, user-friendly shopping experience and a clean, attractive interface.</p>
+     <a href="https://www.figma.com/proto/ZmmNMc8kXz5WQXAz8d7O5Y/H-and-B?node-id=0-1&amp;p=f&amp;viewport=-121%2C757%2C0.14&amp;t=DortLKtpXBsBkPs3-0&amp;scaling=scale-down&amp;content-scaling=fixed&amp;starting-point-node-id=182%3A1020" data-ar="شاهد التصميم في Figma">See the design in Figma</a></div>
+   </div>
+   <ul class="screens" tabindex="0" aria-label="Hash and Bash">
+    <li><img src="hash-and-bash-1.png" width="258" height="567" alt="Opening screen with the Hash and Bash logo"></li>
+    <li><img src="hash-and-bash-2.png" width="258" height="567" alt="List of gift shops that deliver to the chosen address"></li>
+    <li><img src="hash-and-bash-3.png" width="258" height="567" alt="Order confirmation with the delivery date and total"></li>
+   </ul>
+  </article>
+
+  <article class="proj">
+   <div class="about">
+    <div><h3><span>Safar<b class="a stop"></b></span></h3>
+     <p class="when">Three.js, Node.js</p></div>
+    <p data-ar="لعبة ثلاثية الأبعاد تعلّم الأطفال العرب اللغة الإنجليزية. يستيقظ الطفل في بيت كل ما فيه يتكلم الإنجليزية، ثم يخرج إلى الشارع والمتاجر الخمسة ومدرسة فيها اثنا عشر صفًا. يمكن لثمانية أصدقاء أن يلعبوا معًا في البيت نفسه.">A 3D game that teaches English to Arabic-speaking children. The child wakes up in a house where everything speaks English, then explores a street, five shops and a school with twelve classes. Up to eight friends can play in the same house.</p>
+   </div>
+   <ul class="shots">
+    <li><img src="safar-1.jpg" width="1440" height="900" loading="lazy" alt="A child in a 3D bedroom with a talking door. A card says: Good morning! Wake up! in English and Arabic"></li>
+    <li><img src="safar-2.jpg" width="1440" height="900" loading="lazy" alt="The shopping street, with a pharmacy, a pet shop and a red bus"></li>
+    <li><img src="safar-3.jpg" width="1440" height="900" loading="lazy" alt="The school yard, with a classmate waiting at the entrance"></li>
+   </ul>
+  </article>
+ </section>
+
  <section id="tools">
   <h2 data-ar="الأدوات">Tools</h2>
   <dl>
@@ -230,8 +286,8 @@ footer{padding-top:clamp(160px,30vh,320px);padding-bottom:32px}
  const words=$$('dd span');
  words.forEach(w=>w.insertAdjacentHTML('beforeend','<b class="a stop"></b>'));
  const live=!matchMedia('(prefers-reduced-motion: reduce)').matches;
- const dot=$('#dot'),word=$('#word'),name=$('.name'),jobs=$$('.job'),ends=$$('dd span:last-child');
- const stops=[$('.name .a'),...$$('.pic .a'),...ends.map(w=>w.lastChild),$('.mail .a')];
+ const dot=$('#dot'),word=$('#word'),name=$('.name'),jobs=$$('.job'),projs=$$('.proj'),ends=$$('dd span:last-child');
+ const stops=[$('.name .a'),...$$('.pic .a'),...$$('.proj .a'),...ends.map(w=>w.lastChild),$('.mail .a')];
  const d={x:0,y:0,s:1,vx:0,vy:0,vs:0};
  let pts=[],segs=[],box,mode='spring',until=0,point=null,raf=0,prev=0;
  if(!live)words.forEach(w=>ends.includes(w)||w.lastChild.remove());
@@ -267,7 +323,7 @@ footer{padding-top:clamp(160px,30vh,320px);padding-bottom:32px}
  };
  const goal=()=>{
   const{i,t}=where(),a=pts[i],b=pts[i+1];
-  if(point&&i>jobs.length&&i<stops.length-1)return point;
+  if(point&&i>jobs.length+projs.length&&i<stops.length-1)return point;
   if(!t)return a;
   const e=t*t*(3-2*t);
   return{x:a.x+(b.x-a.x)*e,y:a.y+(b.y-a.y)*t,s:a.s+(b.s-a.s)*e};
